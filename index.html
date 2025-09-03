@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>Next Level Ultra - Habit Tracker</title>
+    <meta name="description" content="Weekly habit tracking with cumulative scoring, energy calculation, and GTA V-inspired dark theme">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10b981">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Next Level Ultra">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="header-left">
+                    <div class="logo">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M13 10V3L4 14h5v7l9-11h-5z"/>
+                        </svg>
+                    </div>
+                    <div class="user-info">
+                        <h1 id="displayName">Next Level Grinder</h1>
+                        <div class="level">Level 42 Grinder</div>
+                    </div>
+                </div>
+                <div class="week-info">
+                    <div class="week-range" id="weekRange">Loading...</div>
+                    <div class="week-details" id="weekDetails">Week -, 2025</div>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="weekProgress" style="width: 0%"></div>
+            </div>
+            <div class="progress-text">
+                <span class="points" id="weekPoints">0/0 points</span>
+                <span class="percentage" id="weekPercentage">0%</span>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <button class="tab-button active" onclick="switchTab('dashboard')" id="tab-dashboard">Dashboard</button>
+            <button class="tab-button" onclick="switchTab('report')" id="tab-report">Report</button>
+            <button class="tab-button" onclick="switchTab('template')" id="tab-template">Template</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-content">
+                <div id="performance-alert" class="hidden"></div>
+                
+                <div id="missions-container">
+                    <!-- Mission cards will be generated here -->
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">Today's Note</label>
+                    <textarea class="textarea" id="todayNote" placeholder="How was your day? Any insights or challenges?"></textarea>
+                </div>
+            </div>
+
+            <!-- Report Tab -->
+            <div id="report-content" class="hidden">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div id="completion-badge" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 1rem; border-radius: 0.5rem; background: linear-gradient(to right, #f59e0b, #10b981);">
+                        <div style="color: black;">
+                            <div style="font-weight: bold; font-size: 1.125rem;" id="badge-level">Bronze Level</div>
+                            <div style="font-size: 0.875rem;" id="badge-percentage">0% Completion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 0.75rem;">Weekly Reflection</h3>
+                
+                <div class="form-group">
+                    <label class="label">🏆 Wins</label>
+                    <textarea class="textarea" id="winsText" placeholder="What went really well this week?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">❌ L's (Losses)</label>
+                    <textarea class="textarea" id="lossesText" placeholder="What didn't go as planned?"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="label">💡 Lessons</label>
+                    <textarea class="textarea" id="lessonsText" placeholder="What did you learn? What will you do differently?"></textarea>
+                </div>
+                
+                <button class="button" onclick="copySkoolCaption()">Copy Caption for Skool</button>
+            </div>
+
+            <!-- Template Tab -->
+            <div id="template-content" class="hidden">
+                <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 0.75rem;">User Settings</h3>
+                
+                <div class="form-group">
+                    <label class="label">Display Name</label>
+                    <input type="text" class="input" id="displayNameInput" value="Next Level Grinder">
+                </div>
+                
+                <h3 style="font-size: 1.125rem; font-weight: bold; margin-bottom: 0.75rem; margin-top: 1.5rem;">Mission Template</h3>
+                
+                <div id="mission-editor">
+                    <!-- Mission editor will be generated here -->
+                </div>
+                
+                <button class="button secondary" onclick="addNewMission()">Add New Mission</button>
+            </div>
+        </main>
+
+        <!-- Energy Bar -->
+        <div class="energy-bar">
+            <div class="energy-title">Weekly Energy</div>
+            <div class="energy-progress">
+                <div class="energy-fill" id="energyFill" style="width: 0%"></div>
+            </div>
+            <div class="energy-text" id="energyText">0% Energy</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
